@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeBox</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">🍴 <strong>RecipeBox</strong></div>
+    <nav>
+        <a href="#recipes">Recipes</a>
+        <a href="#favorites">Favorites</a>
+        <button id="addRecipeBtn">+ Add Recipe</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="small-title">YOUR PERSONAL RECIPE ORGANIZER</p>
+        <h1>Cook something <span>delicious.</span></h1>
+        <p>Search recipes by name, ingredient, cuisine, or preparation time.</p>
+        <div class="search-box">
+            <span>🔎</span>
+            <input id="searchInput" type="search" placeholder="Search recipes or ingredients...">
+        </div>
+    </div>
+</section>
+
+<section class="filters-section">
+    <div class="filters">
+        <div class="filter">
+            <label for="cuisineFilter">Cuisine</label>
+            <select id="cuisineFilter">
+                <option value="">All Cuisines</option>
+                <option value="Italian">Italian</option>
+                <option value="Kenyan">Kenyan</option>
+                <option value="Mexican">Mexican</option>
+                <option value="American">American</option>
+                <option value="Asian">Asian</option>
+            </select>
+        </div>
+        <div class="filter">
+            <label for="timeFilter">Preparation Time</label>
+            <select id="timeFilter">
+                <option value="">Any Time</option>
+                <option value="15">Under 15 minutes</option>
+                <option value="30">Under 30 minutes</option>
+                <option value="60">Under 60 minutes</option>
+            </select>
+        </div>
+        <button id="favoritesBtn" class="filter-button">❤️ Favorites Only</button>
+    </div>
+</section>
+
+<main id="recipes">
+    <div class="section-heading">
+        <div>
+            <p class="small-title">YOUR COLLECTION</p>
+            <h2>My Recipes</h2>
+        </div>
+        <p id="recipeCount">0 recipes</p>
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
+    <div id="recipeGrid" class="recipe-grid"></div>
+
+    <div id="emptyMessage" class="empty-message">
+        <span>🍳</span>
+        <h3>No recipes found</h3>
+        <p>Try another search or filter.</p>
+    </div>
+</main>
+
+<div id="recipeModal" class="modal">
+    <div class="modal-content">
+        <button id="closeModal" class="close-btn">×</button>
+        <h2>Add New Recipe</h2>
+
+        <form id="recipeForm">
+            <label>Recipe Name
+                <input id="recipeName" required>
+            </label>
+
+            <label>Cuisine
+                <select id="recipeCuisine" required>
+                    <option value="">Select cuisine</option>
+                    <option>Italian</option>
+                    <option>Kenyan</option>
+                    <option>Mexican</option>
+                    <option>American</option>
+                    <option>Asian</option>
+                </select>
+            </label>
+
+            <label>Preparation Time (minutes)
+                <input id="recipeTime" type="number" min="1" required>
+            </label>
+
+            <label>Ingredients
+                <textarea id="recipeIngredients" placeholder="chicken, onions, tomatoes" required></textarea>
+            </label>
+
+            <label>Image URL (optional)
+                <input id="recipeImage" type="url" placeholder="https://example.com/image.jpg">
+            </label>
+
+            <button class="submit-btn" type="submit">Add Recipe</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
